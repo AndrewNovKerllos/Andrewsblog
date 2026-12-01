@@ -1,4 +1,4 @@
-# Kerllos Blog (`kerllos.top`)
+# Kerllos Blog (`andrewnov.kerllos.top`)
 
 基于 [Astro](https://astro.build) 搭建的个人博客，托管于 GitHub Pages。
 
