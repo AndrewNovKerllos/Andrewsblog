@@ -1,0 +1,26 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`关于 | ${SITE_TITLE}`} description="关于我和这个博客" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>关于我</h1>
+			<p>
+				你好！这里是 <strong>Kerllos</strong> 的个人博客（<code>kerllos.top</code>）。
+			</p>
+			<p>
+				本站点基于 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建，通过 GitHub Actions 自动部署在 GitHub Pages 上。
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
