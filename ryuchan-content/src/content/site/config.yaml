@@ -13,7 +13,7 @@ site:
   banner:
     enableRandom: true
     randomUrl: ""
-    randomCount: 15
+    randomCount: 11
     height: 70vh
     images: []
   menu:
