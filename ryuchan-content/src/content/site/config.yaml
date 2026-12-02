@@ -1,0 +1,74 @@
+site:
+  tab: AndrewNov:Kerllos
+  title: 林枫的个人主页
+  title_type: text
+  description: 欢迎来到林枫的个人主页，记录技术探索、思考与生活。
+  language: zh
+  favicon: /favicon.ico
+  theme:
+    light: aqua
+    dark: dracula
+    code: snazzy-light
+  date_format: YYYY-MM-DD
+  banner:
+    enableRandom: true
+    randomUrl: ""
+    randomCount: 38
+    height: 70vh
+    images: []
+  menu:
+    - id: write
+      text: 写作
+      href: /write
+      svg: material-symbols:edit-square-outline-rounded
+      target: _self
+    - id: navigation
+      text: 导航
+      href: /navigation
+      svg: material-symbols:explore-outline
+      target: _self
+    - id: anime
+      text: 追番
+      href: /anime
+      svg: material-symbols:movie-outline
+      target: _self
+    - id: album
+      text: 相册
+      href: /album
+      svg: material-symbols:photo-library-outline-rounded
+      target: _self
+    - id: music
+      text: 音乐
+      href: /music
+      svg: material-symbols:music-note-rounded
+      target: _self
+    - id: project
+      text: 项目
+      href: /project
+      svg: material-symbols:code-blocks-outline
+      target: _self
+user:
+  name: AndrewNov林枫
+  description: Developer / Builder · Rhythm Game Lover
+  site: https://andrewnov.kerllos.top
+  avatar: /avatar.jpg
+  qr_wechat: /WeChat.jpg
+  qr_alipay: /Alipay.jpg
+  sidebar:
+    social:
+      - href: https://github.com/AndrewNovKerllos
+        ariaLabel: Github
+        title: Github
+        svg: ri:github-line
+      - href: https://space.bilibili.com/350864990
+        ariaLabel: BiliBili
+        title: BiliBili
+        svg: ri:bilibili-line
+      - href: "1378263776"
+        ariaLabel: QQ
+        title: QQ
+        svg: ri:qq-line
+      - href: https://x.com/ANKerllos
+        ariaLabel: X
+        title: X
+        svg: ri:twitter-x-line

@@ -1,5 +1,6 @@
 # build output
 dist/
+
 # generated types
 .astro/
 
@@ -18,3 +19,41 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# pagefind (build output)
+public/pagefind/
+
+# pnpm store
+pnpm-store/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+# syncthing files
+*.syncthing*
+*.sync*
+
+# prebuild-generated files — source of truth is ryuchan-content,
+# these are reconstructed at build time by scripts/prebuild-content.mjs
+ryuchan.config.yaml
+src/content/blog/*.md
+src/content/blog/*.mdx
+src/data/friends.yaml
+src/data/projects.yaml
+src/data/navigation.yaml
+src/data/albums.json
+public/image/
+public/bg/
+public/logo.png
+public/profile.png
+public/avatar.jpg
+public/favicon.ico
+public/Alipay.jpg
+public/WeChat.jpg
+public/home.webp
