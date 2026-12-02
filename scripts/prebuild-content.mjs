@@ -28,6 +28,7 @@ function copyDir(src, dst) {
   if (!fs.existsSync(src)) return;
   ensureDir(dst);
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === '.gitkeep') continue;
     const s = path.join(src, entry.name);
     const d = path.join(dst, entry.name);
     if (entry.isDirectory()) copyDir(s, d);
@@ -273,18 +274,19 @@ log('ryuchan.config.yaml 已从模块配置合成');
 // ---- 4. 同步文章和 about 页面 ----
 const blogSrc = path.resolve(SRC_CONTENT, 'blog/src');
 const blogDst = path.resolve(ROOT, 'src/content/blog');
+if (fs.existsSync(blogDst)) fs.rmSync(blogDst, { recursive: true });
+ensureDir(blogDst);
 if (fs.existsSync(blogSrc)) {
   // 清理旧文章再复制，同时清理 Astro 内容缓存避免删空文章时残留旧条目
-  if (fs.existsSync(blogDst)) fs.rmSync(blogDst, { recursive: true });
   copyDir(blogSrc, blogDst);
-  for (const cacheFile of [
-    path.resolve(ROOT, '.astro/data-store.json'),
-    path.resolve(ROOT, 'node_modules/.astro/data-store.json'),
-  ]) {
-    if (fs.existsSync(cacheFile)) fs.rmSync(cacheFile, { force: true });
-  }
-  log(`文章同步: ${blogDst}`);
 }
+for (const cacheFile of [
+  path.resolve(ROOT, '.astro/data-store.json'),
+  path.resolve(ROOT, 'node_modules/.astro/data-store.json'),
+]) {
+  if (fs.existsSync(cacheFile)) fs.rmSync(cacheFile, { force: true });
+}
+log(`文章同步: ${blogDst}`);
 
 // 同步 about 页面内容（注入 title 到 frontmatter）
 const aboutSrc = path.resolve(SRC_CONTENT, 'about/src');
