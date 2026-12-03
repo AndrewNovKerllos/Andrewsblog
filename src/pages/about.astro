@@ -5,10 +5,12 @@ import Card from "@/components/temple/Card.astro";
 import GitHubStats from "@/components/mdx/GitHubStats.astro";
 import { getCollection } from "astro:content";
 import aboutConfig from "@/data/about-config.js";
+import "@fancyapps/ui/dist/fancybox/fancybox.css";
 
 const aboutEntries = await getCollection('about');
 const aboutEntry = aboutEntries[0];
 const { Content } = aboutEntry ? await aboutEntry.render() : { Content: null };
+const hasAboutBody = Boolean(aboutEntry?.body?.trim());
 const cfg = aboutConfig.default || aboutConfig;
 ---
 
@@ -35,7 +37,7 @@ const cfg = aboutConfig.default || aboutConfig;
         </div>
 
         <div class="flex-1 text-center md:text-left">
-          <h1 class="text-3xl md:text-4xl font-bold mb-2">{aboutEntry?.data?.title || cfg.displayName || cfg.name}</h1>
+          <h1 class="text-3xl md:text-4xl font-bold mb-2">{cfg.displayName || cfg.name || aboutEntry?.data?.title}</h1>
           <p class="text-xl text-base-content/80 mb-4">{cfg.title}</p>
 
           <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
@@ -74,19 +76,190 @@ const cfg = aboutConfig.default || aboutConfig;
         </div>
       </section>
 
-      <!-- About This Site (from markdown) -->
-      <section>
-        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-          <Icon name="lucide:info" class="w-6 h-6 text-primary" />
-          <span>关于本站</span>
-        </h2>
+      <!-- Self Introduction (from markdown) -->
+      {hasAboutBody && Content && (
+        <section>
+          <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+            <Icon name="lucide:user" class="w-6 h-6 text-primary" />
+            <span>自我介绍</span>
+          </h2>
 
-        {Content && (
-          <div class="prose prose-base dark:prose-invert max-w-none">
+          <div class="prose prose-base max-w-none text-base-content/90 prose-p:my-1 prose-p:leading-normal">
             <Content />
           </div>
-        )}
+        </section>
+      )}
+
+      <!-- Contact -->
+      {cfg.contacts?.length > 0 && (
+        <section>
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+            <Icon name="lucide:at-sign" class="w-6 h-6 text-primary" />
+            <span>联系方式</span>
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cfg.contacts.map((contact) => {
+              const isExternal = contact.href?.startsWith("http") || contact.href?.startsWith("tencent:");
+              return (
+                <a
+                  href={contact.href}
+                  target={isExternal ? "_blank" : "_self"}
+                  rel={contact.href?.startsWith("http") ? "noopener noreferrer" : ""}
+                  class="p-4 rounded-xl bg-base-200 border border-base-300/60 hover:border-primary/40 hover:bg-base-200/80 transition-colors flex items-center gap-3.5 group"
+                >
+                  <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                    <Icon name={contact.icon} class="w-5 h-5" />
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-medium text-base-content/60">{contact.name}</div>
+                    <div class="text-sm font-semibold text-base-content break-all">{contact.value}</div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <!-- Recent Status -->
+      <section>
+        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+          <Icon name="lucide:activity" class="w-6 h-6 text-primary" />
+          <span>近期状态</span>
+        </h2>
+
+        <div class="p-6 rounded-xl bg-base-200/60 border border-dashed border-base-300 min-h-24"></div>
       </section>
+
+      <!-- Rhythm Games -->
+      {cfg.rhythmGames && (
+        <section>
+          <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+            <Icon name="lucide:music" class="w-6 h-6 text-primary" />
+            <span>音游档案</span>
+          </h2>
+
+          {cfg.rhythmGames.description && (
+            <p class="text-base-content/80 leading-relaxed mb-6">
+              {cfg.rhythmGames.description}
+            </p>
+          )}
+
+          {cfg.rhythmGames.achievements?.length > 0 && (
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              {cfg.rhythmGames.achievements.map((item) => (
+                <div class="p-4 rounded-xl bg-base-200 border border-base-300/60 flex flex-col justify-between">
+                  <div class="text-sm font-medium text-base-content/70">{item.game}</div>
+                  <div class="mt-2 flex items-baseline gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-primary">{item.metric}</span>
+                    <span class="text-2xl font-bold text-base-content">{item.value}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cfg.rhythmGames.active?.length > 0 && (
+              <div class="p-4 rounded-xl bg-base-200 border border-base-300/60">
+                <div class="text-sm font-semibold text-base-content/80 mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span>高强度在坑</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  {cfg.rhythmGames.active.map((game) => (
+                    <span class="px-3 py-1 rounded-lg text-sm font-semibold bg-primary/15 text-primary border border-primary/25">
+                      {game}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {cfg.rhythmGames.played?.length > 0 && (
+              <div class="p-4 rounded-xl bg-base-200 border border-base-300/60">
+                <div class="text-sm font-semibold text-base-content/80 mb-3 flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-base-content/40"></span>
+                  <span>玩过的音游</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  {cfg.rhythmGames.played.map((game) => (
+                    <span class="px-3 py-1 rounded-lg text-sm font-medium bg-base-300/70 text-base-content/85">
+                      {game}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {cfg.rhythmGames.best50?.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 items-stretch">
+              {cfg.rhythmGames.best50.map((item) => (
+                <div class:list={["p-4 rounded-xl bg-base-200 border border-base-300/60 flex flex-col", item.wide && "md:col-span-2"]}>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-sm font-semibold text-base-content">{item.title}</span>
+                    <span class="text-xs text-primary/80 shrink-0">点击查看大图</span>
+                  </div>
+                  <a
+                    href={item.image}
+                    data-fancybox="rhythm-b50"
+                    data-caption={item.title}
+                    class="block overflow-hidden rounded-lg border border-base-300/40 hover:opacity-95 transition-opacity cursor-zoom-in"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      class={item.wide ? "w-full h-auto block" : "w-full h-[28rem] object-cover object-top block"}
+                    />
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      <!-- Minecraft Memories -->
+      {cfg.minecraftMemories?.length > 0 && (
+        <section>
+          <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+            <Icon name="lucide:blocks" class="w-6 h-6 text-primary" />
+            <span>Minecraft剪影</span>
+          </h2>
+
+          {cfg.minecraftDescription && (
+            <p class="text-base-content/80 leading-relaxed mb-6">
+              {cfg.minecraftDescription}
+            </p>
+          )}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cfg.minecraftMemories.map((item) => (
+              <div class="p-3 rounded-xl bg-base-200 border border-base-300/60 flex flex-col">
+                <a
+                  href={item.image}
+                  data-fancybox="minecraft-memories"
+                  data-caption={item.caption}
+                  class="block overflow-hidden rounded-lg border border-base-300/40 cursor-zoom-in group"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.caption}
+                    loading="lazy"
+                    class="w-full aspect-video object-cover block group-hover:scale-105 transition-transform duration-300"
+                  />
+                </a>
+                <div class="mt-2.5 text-sm font-medium text-base-content/90 leading-snug">
+                  {item.caption}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- GitHub Stats -->
       <section>
@@ -118,4 +291,21 @@ const cfg = aboutConfig.default || aboutConfig;
       </section>
     </div>
   </Card>
+
+  <script>
+    import { Fancybox } from "@fancyapps/ui";
+
+    document.addEventListener("astro:page-load", () => {
+      Fancybox.bind("[data-fancybox]", {
+        Hash: false,
+        Toolbar: {
+          display: {
+            left: ["infobar"],
+            middle: ["zoomIn", "zoomOut", "toggle1to1"],
+            right: ["close"],
+          },
+        },
+      } as any);
+    });
+  </script>
 </BaseLayout>
