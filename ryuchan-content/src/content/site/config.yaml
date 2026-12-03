@@ -17,11 +17,6 @@ site:
     height: 70vh
     images: []
   menu:
-    - id: write
-      text: 写作
-      href: /write
-      svg: material-symbols:edit-square-outline-rounded
-      target: _self
     - id: navigation
       text: 导航
       href: /navigation
