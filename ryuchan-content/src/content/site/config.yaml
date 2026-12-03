@@ -32,11 +32,6 @@ site:
       href: /anime
       svg: material-symbols:movie-outline
       target: _self
-    - id: album
-      text: 相册
-      href: /album
-      svg: material-symbols:photo-library-outline-rounded
-      target: _self
     - id: music
       text: 音乐
       href: /music
