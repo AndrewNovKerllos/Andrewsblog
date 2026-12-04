@@ -71,38 +71,6 @@ export default {
       'icon': 'lucide:mail'
     }
   ],
-  'techStack': [
-    {
-      'name': 'Astro',
-      'icon': 'simple-icons:astro',
-      'color': 'oklch(0.5 0.2 300)'
-    },
-    {
-      'name': 'TypeScript',
-      'icon': 'simple-icons:typescript',
-      'color': 'oklch(0.6 0.2 250)'
-    },
-    {
-      'name': 'React',
-      'icon': 'simple-icons:react',
-      'color': 'oklch(0.7 0.2 200)'
-    },
-    {
-      'name': 'TailwindCSS',
-      'icon': 'simple-icons:tailwindcss',
-      'color': 'oklch(0.6 0.2 220)'
-    },
-    {
-      'name': 'Node.js',
-      'icon': 'simple-icons:nodedotjs',
-      'color': 'oklch(0.7 0.2 140)'
-    },
-    {
-      'name': 'Git',
-      'icon': 'simple-icons:git',
-      'color': 'oklch(0.7 0.2 30)'
-    }
-  ],
   'rhythmGames': {
     'description': '以下是我的一些音乐游戏概况！',
     'active': [
